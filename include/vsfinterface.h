@@ -22,7 +22,16 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <dirent.h>
+
+// Platform-specific includes
+#ifdef _WIN32
+    #include <direct.h>
+    #include <io.h>
+    #define mkdir(dir, mode) _mkdir(dir)
+#else
+    #include <dirent.h>
+#endif
+
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>

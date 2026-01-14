@@ -5,9 +5,17 @@
 #include <stdlib.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include <sys/io.h>
 #include <string.h>
-#include <dirent.h>
+
+// Platform-specific includes
+#ifdef _WIN32
+    #include <direct.h>
+    #include <io.h>
+    #define mkdir(dir, mode) _mkdir(dir)
+#else
+    #include <dirent.h>
+#endif
+
 #include <zlib.h>
 #include <iostream>
 #include "vsfkey.h"

@@ -1,7 +1,15 @@
-cmake_minimum_required(VERSION 3.7)
+cmake_minimum_required(VERSION 3.10)
 project(t4c_converter)
 
 set(CMAKE_CXX_STANDARD 11)
+
+# Platform detection
+if(WIN32)
+    add_definitions(-D_CRT_SECURE_NO_WARNINGS)
+    add_definitions(-DPLATFORM_WINDOWS)
+elseif(UNIX)
+    add_definitions(-DPLATFORM_UNIX)
+endif()
 
 set(SOURCE_FILES
         src/vsfi_create_hash.cpp
